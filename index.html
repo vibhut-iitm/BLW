@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLW Budget Forecasting – Project Plan</title>
+  <style>
+    /* ----- RESET & BASE ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #e6e9ef;
+      font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
+
+    .document {
+      max-width: 1200px;
+      width: 100%;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      border-radius: 12px;
+      padding: 2.5rem 2.8rem;
+      transition: all 0.2s;
+    }
+
+    /* print optimisation */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .document {
+        box-shadow: none;
+        border-radius: 0;
+        padding: 1.2cm 1.5cm;
+        max-width: 100%;
+      }
+      .badge, .tag {
+        break-inside: avoid;
+      }
+    }
+
+    /* ----- TYPOGRAPHY ----- */
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+      color: #0b1a33;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 3px solid #1a4b7a;
+      color: #0b1a33;
+      display: inline-block;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.4rem;
+      color: #1a3a5e;
+    }
+
+    .subhead {
+      font-size: 1rem;
+      font-weight: 400;
+      color: #2c3e50;
+      margin-bottom: 0.3rem;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 3rem;
+      background: #f3f6fc;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      margin: 0.8rem 0 1.8rem 0;
+      font-size: 0.95rem;
+      border: 1px solid #dce3ed;
+    }
+
+    .meta-grid span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-grid strong {
+      font-weight: 600;
+      color: #0b1a33;
+    }
+
+    /* ----- TABLE STYLES ----- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.8rem 0;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    th {
+      background: #1a4b7a;
+      color: white;
+      font-weight: 600;
+      padding: 10px 12px;
+      text-align: left;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e7ed;
+      background: white;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .table-alt tbody tr:nth-child(even) td {
+      background: #f8faff;
+    }
+
+    .highlight-row td {
+      background: #fffbe6 !important;
+      font-weight: 500;
+    }
+
+    .numeric {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1a4b7a;
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    .badge-green {
+      background: #1f7b4d;
+    }
+
+    .badge-yellow {
+      background: #b8860b;
+    }
+
+    /* ----- LISTS & TEXT ----- */
+    ul, ol {
+      padding-left: 1.5rem;
+      margin: 0.5rem 0 1rem 0;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      margin-bottom: 0.6rem;
+    }
+
+    .formula {
+      background: #f0f4fe;
+      padding: 0.5rem 1rem;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.9rem;
+      border-left: 4px solid #1a4b7a;
+      margin: 0.6rem 0 1rem 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* team roles */
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 1rem 0 1.2rem;
+    }
+
+    .role-card {
+      background: #f3f7fd;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      border: 1px solid #dce3ed;
+    }
+
+    .role-card h4 {
+      font-weight: 700;
+      color: #0b1a33;
+      margin-bottom: 0.3rem;
+    }
+
+    .role-card p {
+      font-size: 0.9rem;
+      color: #2c3e50;
+      margin-bottom: 0;
+    }
+
+    /* architecture flow */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.8rem;
+      background: #f6f9ff;
+      border: 1px solid #d0dbe8;
+      padding: 1rem 1.5rem;
+      border-radius: 30px;
+      margin: 1rem 0 1.6rem;
+      font-size: 0.9rem;
+    }
+
+    .flow-step {
+      background: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      border: 1px solid #bcc9db;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .flow-arrow {
+      font-size: 1.4rem;
+      color: #4a6a8a;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e6edf8;
+      color: #1a3a5e;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 30px;
+      margin-right: 4px;
+      font-weight: 500;
+    }
+
+    /* day plan */
+    .day-table td:first-child {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .day-test {
+      background: #e2f3e2 !important;
+    }
+
+    .day-final {
+      background: #fff3cd !important;
+    }
+
+    .footnote {
+      font-size: 0.85rem;
+      color: #3d5a73;
+      margin-top: 0.3rem;
+    }
+
+    hr {
+      margin: 1.8rem 0 0.5rem;
+      border: 0;
+      border-top: 2px solid #dce3ed;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: #1e3a5f;
+      margin-bottom: 0.6rem;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 700px) {
+      .document {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .meta-grid {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .flow {
+        flex-direction: column;
+        align-items: flex-start;
+        border-radius: 16px;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+      }
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="document">
+
+    <!-- HEADER -->
+    <h1>Banaras Locomotive Works (BLW), Varanasi</h1>
+    <div style="font-size:1.1rem; font-weight:500; color:#1a4b7a; margin-bottom:0.2rem;">EDP / IT Department — Budget Forecasting Web Application</div>
+    <div class="subhead">Internship Project · Technical Overview &amp; Execution Plan</div>
+
+    <div class="meta-grid">
+      <span><strong>Project Type</strong> Web Application (Forecasting)</span>
+      <span><strong>Department</strong> EDP / Information Technology</span>
+      <span><strong>Institute</strong> IERT, Prayagraj (AKTU)</span>
+      <span><strong>Duration</strong> 2 Weeks (14 Working Days)</span>
+      <span><strong>Team Size</strong> 3 Members</span>
+      <span><strong>Document</strong> Step 1 — Project Plan &amp; Overview</span>
+    </div>
+
+    <!-- 1. OBJECTIVE -->
+    <h2>1. Project Objective</h2>
+    <p>Design and develop a web-based application that takes historical budget and expenditure data of Banaras Locomotive Works as input, applies statistical forecasting techniques, and generates projected budget figures for upcoming fiscal years — displayed through interactive charts and exportable reports. Eliminates manual Excel estimation and provides a data-driven, visual tool for budget planning within the EDP/IT Department.</p>
+
+    <!-- 2. PROBLEM STATEMENT -->
+    <h2>2. Problem Statement</h2>
+    <p>BLW currently manages budget records in Excel files year-wise. No centralised tool exists to visualise multi-year spending trends, compare department-wise allocation vs actual expenditure, or automatically project the next year's budget. This project solves that by building a dedicated web application with forecasting capability.</p>
+
+    <!-- 3. SCOPE -->
+    <h2>3. Scope of Work</h2>
+    <ul>
+      <li><strong>Input:</strong> Historical budget data for minimum 3–5 fiscal years (CSV or manual entry)</li>
+      <li><strong>Department-wise data:</strong> Civil, Electrical, Mechanical, IT/EDP, Stores, Personnel</li>
+      <li><strong>Output:</strong> Forecasted budget for next 1–2 fiscal years with chart visualisation</li>
+      <li><strong>Features:</strong> Data upload, dashboard, forecast charts, PDF report export</li>
+      <li><strong>Platform:</strong> Web-based (runs in any browser, no installation needed)</li>
+    </ul>
+
+    <!-- 4. FORECASTING TECHNIQUES -->
+    <h2>4. Forecasting Techniques (with formulas)</h2>
+
+    <h3>A) Simple Moving Average (SMA)</h3>
+    <p>Averages the last N years of data to predict the next value. Best for stable, low-variation data.</p>
+    <div class="formula">Forecast(Year N+1) = [ Actual(Year N) + Actual(Year N-1) + Actual(Year N-2) ] / 3</div>
+
+    <h3>B) Weighted Moving Average (WMA)</h3>
+    <p>More recent years are given higher weight. Better for data with recent trend shifts.</p>
+    <div class="formula">Forecast = (0.5 × Year N) + (0.3 × Year N-1) + (0.2 × Year N-2)</div>
+
+    <h3>C) Linear Regression (Trend Line)</h3>
+    <p>Fits a straight line to all historical data points and extrapolates. Used when data shows a clear upward or downward trend over years.</p>
+    <div class="formula">y = mx + c<br>m = [n·Σ(xy) − Σx·Σy] / [n·Σ(x²) − (Σx)²]</div>
+
+    <h3>D) Percentage Growth Method</h3>
+    <p>Calculates average year-on-year % growth and applies it to last known value. Simplest to explain to non-technical stakeholders.</p>
+    <div class="formula">Avg Growth % = Mean of [ (Year₂−Year₁)/Year₁, (Year₃−Year₂)/Year₂, ... ] × 100<br>Forecast = Last Known Value × (1 + Avg Growth % / 100)</div>
+    <p><span class="tag">Note</span> The app will use Linear Regression as the primary method and show SMA as secondary. All methods implemented in plain JavaScript — no external ML library required.</p>
+
+    <!-- 5. TECH STACK -->
+    <h2>5. Full Tech Stack</h2>
+    <table class="table-alt">
+      <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>HTML5, CSS3, JavaScript (ES6)</td><td>UI, forms, layout</td></tr>
+        <tr><td>Framework</td><td>React.js (Vite)</td><td>Component-based UI, state management</td></tr>
+        <tr><td>Charts</td><td>Chart.js or Recharts</td><td>Bar, Line, Pie chart visualisation</td></tr>
+        <tr><td>Backend</td><td>Node.js + Express.js</td><td>REST API, data handling</td></tr>
+        <tr><td>Database</td><td>MongoDB (or JSON file)</td><td>Store uploaded budget data</td></tr>
+        <tr><td>File Parsing</td><td>PapaParse (CSV) / SheetJS (Excel)</td><td>Read uploaded data files</td></tr>
+        <tr><td>PDF Export</td><td>jsPDF + html2canvas</td><td>Generate downloadable forecast report</td></tr>
+        <tr><td>Forecasting</td><td>Custom JavaScript functions</td><td>Linear Regression, SMA, Growth %</td></tr>
+        <tr><td>Version Control</td><td>Git + GitHub</td><td>Code collaboration between 3 members</td></tr>
+      </tbody>
+    </table>
+
+    <!-- 6. SYSTEM ARCHITECTURE -->
+    <h2>6. System Architecture — simple arrow flow</h2>
+    <div class="flow">
+      <span class="flow-step">📤 Upload CSV / Manual Entry</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">⚛️ Frontend (React) parses &amp; displays raw table</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">📊 Forecasting Engine (JS) → Linear Reg / SMA</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">📈 Charts (Chart.js) — Bar + Trend Line</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">📋 Forecast Dashboard</span>
+      <span class="flow-arrow">→</span>
+      <span class="flow-step">📄 PDF Export (jsPDF)</span>
+    </div>
+
+    <!-- 7. TEAM ROLES -->
+    <h2>7. Team Roles (3 members)</h2>
+    <div class="role-grid">
+      <div class="role-card">
+        <h4>👤 Member 1</h4>
+        <p><strong>Frontend Developer</strong><br>React UI, dashboard layout, chart integration, PDF export, CSV upload UI.</p>
+      </div>
+      <div class="role-card">
+        <h4>👤 Member 2</h4>
+        <p><strong>Backend Developer</strong><br>Node.js/Express API, MongoDB setup, data routes, file parsing logic.</p>
+      </div>
+      <div class="role-card">
+        <h4>👤 Member 3</h4>
+        <p><strong>Data &amp; Logic</strong><br>Forecasting algorithm coding, sample data preparation, testing, documentation.</p>
+      </div>
+    </div>
+
+    <!-- 8. DAY-BY-DAY PLAN -->
+    <h2>8. Day-by-Day Plan (14 Working Days)</h2>
+    <table class="table-alt day-table">
+      <thead><tr><th>Day</th><th>Phase / Task</th><th>Deliverable</th><th>Who</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Requirement &amp; Planning — meet BLW supervisor, clarify data &amp; departments</td><td>Requirements document (1 page)</td><td>All 3</td></tr>
+        <tr><td>2</td><td>Data Collection &amp; Sample Prep — CSV for 3–5 years, 3 datasets</td><td>sample_data.csv (3 datasets)</td><td>Member 3</td></tr>
+        <tr><td>3</td><td>Project Setup — GitHub, React+Vite, Node+Express, install deps</td><td>Running boilerplate on localhost</td><td>Member 1 &amp; 2</td></tr>
+        <tr><td>4</td><td>UI Design &amp; Layout — sidebar, nav, chart area, data table</td><td>Static UI shell (no data)</td><td>Member 1</td></tr>
+        <tr><td>5</td><td>CSV Upload + Data Table — PapaParse, formatted table, manual entry</td><td>Working data upload + table</td><td>Member 1 &amp; 2</td></tr>
+        <tr><td>6</td><td>Forecasting Algorithm — SMA, Linear Regression, Growth %</td><td>forecast.js module with 3 functions</td><td>Member 3</td></tr>
+        <tr><td>7</td><td>Chart Integration — Chart.js: bar, line+trend, dept filter</td><td>3 working interactive charts</td><td>Member 1</td></tr>
+        <tr class="day-test"><td>8</td><td>Backend API — POST /api/data, GET /api/data, GET /api/forecast</td><td>3 working API endpoints</td><td>Member 2</td></tr>
+        <tr><td>9</td><td>Frontend–Backend Connect — fetch, full data pipeline</td><td>Full data pipeline working</td><td>Member 1 &amp; 2</td></tr>
+        <tr class="day-test"><td>10</td><td>Testing — Sample Dataset 1 (Civil &amp; Electrical, FY20-24)</td><td>Test Report — Dataset 1</td><td>Member 3</td></tr>
+        <tr class="day-test"><td>11</td><td>Testing — Sample Dataset 2 (Mechanical &amp; Stores, FY21-24)</td><td>Test Report — Dataset 2</td><td>Member 3</td></tr>
+        <tr class="day-test"><td>12</td><td>Testing — Sample Dataset 3 (all 6 departments, combined)</td><td>Test Report — Dataset 3</td><td>All 3</td></tr>
+        <tr><td>13</td><td>PDF Export + Bug Fixes — jsPDF + html2canvas, UI polish</td><td>Working PDF Export button</td><td>Member 1</td></tr>
+        <tr class="day-final"><td>14</td><td>Final Presentation &amp; Submission — walkthrough, report, GitHub</td><td>Final Project Report + Live Demo</td><td>All 3</td></tr>
+      </tbody>
+    </table>
+    <div class="footnote">✅ Green rows = Testing Days &nbsp;|&nbsp; 🟡 Yellow row = Final Submission Day</div>
+
+    <!-- 9. SAMPLE DATASETS -->
+    <h2>9. Sample Datasets (₹ Lakhs)</h2>
+    <p class="section-desc"><strong>Dataset 1</strong> — Civil &amp; Electrical (FY 2020–2024)</p>
+    <table class="table-alt">
+      <thead><tr><th>Department</th><th>FY 2020–21</th><th>FY 2021–22</th><th>FY 2022–23</th><th>FY 2023–24</th><th>FY 2024–25 (Forecast)</th></tr></thead>
+      <tbody>
+        <tr><td>Civil</td><td class="numeric">₹ 120.00</td><td class="numeric">₹ 135.50</td><td class="numeric">₹ 148.00</td><td class="numeric">₹ 162.75</td><td class="numeric">—</td></tr>
+        <tr><td>Electrical</td><td class="numeric">₹ 95.00</td><td class="numeric">₹ 102.40</td><td class="numeric">₹ 115.80</td><td class="numeric">₹ 124.60</td><td class="numeric">—</td></tr>
+        <tr class="highlight-row"><td>Civil (Forecast)</td><td colspan="4"></td><td class="numeric">₹ 177.10 (Lin.Reg)</td></tr>
+        <tr class="highlight-row"><td>Electrical (Forecast)</td><td colspan="4"></td><td class="numeric">₹ 134.20 (Lin.Reg)</td></tr>
+        <tr><td><strong>Total (Civil+Elec)</strong></td><td class="numeric">₹ 215.00</td><td class="numeric">₹ 237.90</td><td class="numeric">₹ 263.80</td><td class="numeric">₹ 287.35</td><td class="numeric">₹ 311.30</td></tr>
+      </tbody>
+    </table>
+
+    <p class="section-desc" style="margin-top:1.2rem;"><strong>Dataset 2</strong> — Mechanical &amp; Stores (FY 2021–2024)</p>
+    <table class="table-alt">
+      <thead><tr><th>Department</th><th>FY 2021–22</th><th>FY 2022–23</th><th>FY 2023–24</th><th>FY 2024–25 (Forecast)</th></tr></thead>
+      <tbody>
+        <tr><td>Mechanical</td><td class="numeric">₹ 210.00</td><td class="numeric">₹ 245.50</td><td class="numeric">₹ 278.00</td><td class="numeric">—</td></tr>
+        <tr><td>Stores</td><td class="numeric">₹ 88.00</td><td class="numeric">₹ 91.50</td><td class="numeric">₹ 97.00</td><td class="numeric">—</td></tr>
+        <tr class="highlight-row"><td>Mechanical (Forecast)</td><td colspan="3"></td><td class="numeric">₹ 312.50 (SMA)</td></tr>
+        <tr class="highlight-row"><td>Stores (Forecast)</td><td colspan="3"></td><td class="numeric">₹ 102.50 (Growth %)</td></tr>
+        <tr><td><strong>Total</strong></td><td class="numeric">₹ 298.00</td><td class="numeric">₹ 337.00</td><td class="numeric">₹ 375.00</td><td class="numeric">₹ 415.00</td></tr>
+      </tbody>
+    </table>
+
+    <p class="section-desc" style="margin-top:1.2rem;"><strong>Dataset 3</strong> — All 6 Departments Combined (FY 2020–2024, final integration test)</p>
+    <table class="table-alt">
+      <thead><tr><th>Department</th><th>FY 2020–21</th><th>FY 2021–22</th><th>FY 2022–23</th><th>FY 2023–24</th><th>FY 2024–25 (Forecast)</th></tr></thead>
+      <tbody>
+        <tr><td>Civil</td><td class="numeric">₹ 120.00</td><td class="numeric">₹ 135.50</td><td class="numeric">₹ 148.00</td><td class="numeric">₹ 162.75</td><td class="numeric">₹ 177.10</td></tr>
+        <tr><td>Electrical</td><td class="numeric">₹ 95.00</td><td class="numeric">₹ 102.40</td><td class="numeric">₹ 115.80</td><td class="numeric">₹ 124.60</td><td class="numeric">₹ 134.20</td></tr>
+        <tr><td>Mechanical</td><td class="numeric">₹ 195.00</td><td class="numeric">₹ 210.00</td><td class="numeric">₹ 245.50</td><td class="numeric">₹ 278.00</td><td class="numeric">₹ 312.50</td></tr>
+        <tr><td>Stores</td><td class="numeric">₹ 80.00</td><td class="numeric">₹ 88.00</td><td class="numeric">₹ 91.50</td><td class="numeric">₹ 97.00</td><td class="numeric">₹ 102.50</td></tr>
+        <tr><td>IT / EDP</td><td class="numeric">₹ 45.00</td><td class="numeric">₹ 52.00</td><td class="numeric">₹ 61.00</td><td class="numeric">₹ 74.50</td><td class="numeric">₹ 89.00</td></tr>
+        <tr><td>Personnel</td><td class="numeric">₹ 310.00</td><td class="numeric">₹ 330.00</td><td class="numeric">₹ 355.00</td><td class="numeric">₹ 382.00</td><td class="numeric">₹ 410.00</td></tr>
+        <tr class="highlight-row"><td><strong>Grand Total</strong></td><td class="numeric">₹ 845.00</td><td class="numeric">₹ 917.90</td><td class="numeric">₹ 1016.80</td><td class="numeric">₹ 1118.85</td><td class="numeric">₹ 1225.30</td></tr>
+      </tbody>
+    </table>
+    <div class="footnote"><em>Italic forecast rows = computed values. All amounts in ₹ Lakhs. Actual BLW data to be substituted when provided by supervisor.</em></div>
+
+    <!-- 10. EXPECTED OUTPUT -->
+    <h2>10. Expected Final Output</h2>
+    <ul>
+      <li><strong>Interactive Web Dashboard</strong> — runs in browser, charts with year/department filter</li>
+      <li><strong>CSV Upload Feature</strong> — upload Excel/CSV → app reads and forecasts automatically</li>
+      <li><strong>Forecast Results View</strong> — side-by-side table: Historical vs Forecasted budget per department</li>
+      <li><strong>Multiple Forecast Methods</strong> — toggle between Linear Regression, SMA, Growth % in same view</li>
+      <li><strong>PDF Export</strong> — one button generates full report with charts and forecast table</li>
+      <li><strong>Source Code</strong> — clean, commented code on GitHub repository</li>
+      <li><strong>Project Report</strong> — complete documentation submitted to BLW supervisor</li>
+    </ul>
+
+    <hr>
+    <div style="font-size:0.85rem; color:#3d5a73; text-align:right; margin-top:0.5rem;">BLW EDP Internship · Budget Forecasting · Project Plan v1.0</div>
+  </div>
+</body>
+</html>
